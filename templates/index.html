@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>House Price Prediction</title>
+
+    <style>
+
+        body{
+            font-family:Arial;
+            background:#eef2f7;
+            padding:40px;
+        }
+
+        .container{
+            max-width:600px;
+            margin:auto;
+            background:white;
+            padding:30px;
+            border-radius:12px;
+        }
+
+        input{
+            width:100%;
+            padding:10px;
+            margin-bottom:15px;
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            background:#2563eb;
+            color:white;
+            border:none;
+            border-radius:6px;
+        }
+
+        .result{
+            margin-top:20px;
+            color:green;
+            font-size:24px;
+            text-align:center;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>House Price Prediction</h1>
+
+    <form action="/predict" method="POST">
+
+        <input type="number" name="area" placeholder="Area">
+
+        <input type="number" name="bedrooms" placeholder="Bedrooms">
+
+        <input type="number" name="bathrooms" placeholder="Bathrooms">
+
+        <input type="number" name="parking" placeholder="Parking">
+
+        <input type="number" name="stories" placeholder="Stories">
+
+        <input type="number" name="guestroom_yes" placeholder="Guest Room">
+
+        <input type="number" name="mainroad_yes" placeholder="Main Road">
+
+        <input type="number" name="airconditioning_yes" placeholder="Air Conditioning">
+
+        <button type="submit">
+            Predict Price
+        </button>
+
+    </form>
+
+    <div class="result">
+        {{ prediction_text }}
+    </div>
+
+</div>
+
+</body>
+</html>
